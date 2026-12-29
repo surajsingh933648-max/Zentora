@@ -5,4 +5,5 @@ ui/dist/
 ui/build/
 .env
 .env.*
+!.env.example
 *.log

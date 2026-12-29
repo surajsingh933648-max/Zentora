@@ -96,6 +96,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaWallet, FaGavel, FaCoins } from 'react-icons/fa'
+import { API_URL } from '../../config/api'
 
 const UserDashboard = () => {
   const [stats, setStats] = useState({ credits: 0, totalBids: 0, Earning: 0 })
@@ -107,7 +108,7 @@ const UserDashboard = () => {
 
   const fetchData = async () => {
     const userId = info?._id
-    const res = await axios.get(`http://localhost:9000/user-stats?userId=${userId}`)
+    const res = await axios.get(`${API_URL}/user-stats?userId=${userId}`)
     setStats(res?.data?.result)
   }
 

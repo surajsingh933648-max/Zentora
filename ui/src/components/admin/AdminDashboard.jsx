@@ -91,13 +91,14 @@ import axios from 'axios';
 import React, { useEffect, useState } from 'react'
 import { FaUsers, FaUserTie, FaBriefcase } from 'react-icons/fa'
 import AdminProjects from './AdminProjects';
+import { API_URL } from '../../config/api';
 const AdminDashboard = () => {
   const [data, setData] = useState('');
   useEffect(() => {
     fetchData()
   }, [])
   const fetchData = async () => {
-    const res = await axios.get('http://localhost:9000/admin-stats')
+    const res = await axios.get(`${API_URL}/admin-stats`)
     setData(res?.data?.result)
   }
 

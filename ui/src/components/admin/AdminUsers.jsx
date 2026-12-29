@@ -1,6 +1,7 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { FaTrash, FaBan } from 'react-icons/fa'
+import { API_URL } from '../../config/api'
 
 const AdminUsers = () => {
   const [data, setData] = useState([])
@@ -8,7 +9,7 @@ const AdminUsers = () => {
     fetchData()
   }, [])
   const fetchData = async () => {
-    const res = await axios.get('http://localhost:9000/admin-users-list');
+    const res = await axios.get(`${API_URL}/admin-users-list`);
     setData(res?.data?.result)
   }
 

@@ -85,6 +85,7 @@ import axios from 'axios'
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaBriefcase, FaComments, FaHandshake } from 'react-icons/fa'
+import { API_URL } from '../../config/api'
 
 const ClientDashboard = () => {
   const [stats, setStats] = useState({ totalProjects: 0, totalBids: 0, totalDeals: 0 })
@@ -96,7 +97,7 @@ const ClientDashboard = () => {
 
   const fetchData = async () => {
     const clientId = info?._id
-    const res = await axios.get(`http://localhost:9000/client-stats?clientId=${clientId}`)
+    const res = await axios.get(`${API_URL}/client-stats?clientId=${clientId}`)
     setStats(res?.data?.result)
   }
 

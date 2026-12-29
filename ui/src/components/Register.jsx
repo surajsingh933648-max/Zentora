@@ -118,6 +118,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import axios from "axios";
 import Swal from "sweetalert2";
+import { API_URL } from "../config/api";
 const schema = yup
   .object()
   .shape({
@@ -132,7 +133,7 @@ const Register = () => {
     resolver: yupResolver(schema),
   });
   const handleRegister = async (data) => {
-    const res = await axios.post('http://localhost:9000/register', data)
+    const res = await axios.post(`${API_URL}/register`, data)
     if (res?.data?.success == true) {
       Swal.fire({
         title: "Register",

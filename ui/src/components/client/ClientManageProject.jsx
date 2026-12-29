@@ -71,6 +71,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaTrash, FaEye } from 'react-icons/fa'
 import axios from 'axios'
+import { API_URL } from '../../config/api'
 
 const ClientManageProjects = () => {
   const [data, setData] = useState([])
@@ -80,7 +81,7 @@ const ClientManageProjects = () => {
   const fetchData = async () => {
     const info = JSON.parse(localStorage.getItem('info'));
     const clientId = info?._id;
-    const res = await axios.get(`http://localhost:9000/client-project-list?clientId=${clientId}`)
+    const res = await axios.get(`${API_URL}/client-project-list?clientId=${clientId}`)
     setData(res?.data?.result)
   }
   return (

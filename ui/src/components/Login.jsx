@@ -5,6 +5,7 @@ import * as yup from "yup";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { Link, useNavigate } from "react-router-dom";
+import { API_URL } from "../config/api";
 
 
 const schema = yup.object().shape({
@@ -25,7 +26,7 @@ const Login = () => {
   });
 
   const handleLogin = async(data) => {
-    const res= await axios.post('http://localhost:9000/login',data)
+    const res= await axios.post(`${API_URL}/login`,data)
     if (res ?.data?.success==true){
       // Swal.fire({
       //   title:"Login",

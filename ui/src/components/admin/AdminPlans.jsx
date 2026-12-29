@@ -6,6 +6,7 @@ import * as yup from "yup";
 import { FaPlus, FaTrash } from "react-icons/fa";
 import axios from "axios";
 import Swal from "sweetalert2";
+import { API_URL } from "../../config/api";
 
 const schema = yup.object({
   name: yup.string().required().min(2),
@@ -18,11 +19,11 @@ const schema = yup.object({
 const AdminPlans = () => {
   const [data,setData]=useState([])
   useEffect(()=>{
-
+    fetchData()
   },[])
   const fetchData=async()=>{
-    const res=await axios.get('http://localhost:9000/admin-get-plans');
-    setData(res?.data?.result)
+    const res=await axios.get(`${API_URL}/admin-get-plans`);
+    setData(res?.data?.result || [])
   }
   const {
     register,
@@ -35,7 +36,7 @@ const AdminPlans = () => {
   });
 
   const onSubmit = async(data) => {
-   const res=await axios.post('http://localhost:9000/admin-create-plan',data)
+   const res=await axios.post(`${API_URL}/admin-create-plan`,data)
    if(res?.data?.success==true){
     Swal.fire({
       title:"plan",
@@ -43,6 +44,7 @@ const AdminPlans = () => {
       icon:"success"
     })
     reset()
+    fetchData()
    }else{
      Swal.fire({
       title:"plan",

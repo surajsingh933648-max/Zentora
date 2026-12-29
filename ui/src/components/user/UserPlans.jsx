@@ -2,6 +2,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { FaCheck, FaTimes } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { API_URL } from "../../config/api";
 
 const UserPlans = () => {
   const [data, setData] = useState([]);
@@ -13,7 +14,7 @@ const UserPlans = () => {
   const fetchData = async () => {
     try {
       const res = await axios.get(
-        "http://localhost:9000/admin-get-plans"
+        `${API_URL}/admin-get-plans`
       );
       setData(res?.data?.result || []);
     } catch (error) {
@@ -41,7 +42,7 @@ const UserPlans = () => {
           const payload = { planId, userId };
 
           const res = await axios.post(
-            "http://localhost:9000/user-purchase-plan",
+            `${API_URL}/user-purchase-plan`,
             payload
           );
 

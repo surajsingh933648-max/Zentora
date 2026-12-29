@@ -5,6 +5,7 @@ import * as yup from "yup";
 import axios from "axios";
 import Swal from "sweetalert2";
 import { useNavigate } from "react-router-dom";
+import { API_URL } from "../../config/api";
 
 const schema = yup.object({
   title: yup.string().required("Project title is required"),
@@ -35,7 +36,7 @@ const ClientPostProject = () => {
       };
 
       const res = await axios.post(
-        "http://localhost:9000/client-post-project",
+        `${API_URL}/client-post-project`,
         finalData
       );
 

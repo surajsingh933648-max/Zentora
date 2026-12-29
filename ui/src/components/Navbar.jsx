@@ -439,7 +439,7 @@ const CommonMenu = () => {
                     <NavLink className="nav-link" to="/pricing">Pricing</NavLink>
                   </li>
                   <li className="nav-item">
-                    <NavLink className="nav-link" to="/contact-us">Contact</NavLink>
+                    <NavLink className="nav-link" to="/contactus">Contact</NavLink>
                   </li>
                   <li className="nav-item">
                     <NavLink className="nav-link" to="/login">Login</NavLink>
@@ -545,7 +545,7 @@ const AdminMenu = () => {
                     <NavLink className="nav-link" to="/admin-dashboard" end>Dashboard</NavLink>
                   </li>
                   <li className="nav-item">
-                    <NavLink className="nav-link" to="/admin-project">Project</NavLink>
+                    <NavLink className="nav-link" to="/admin-projects">Project</NavLink>
                   </li>
                   <li className="nav-item">
                     <NavLink className="nav-link" to="/admin-users">Users</NavLink>

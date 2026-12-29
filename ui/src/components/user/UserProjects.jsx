@@ -146,6 +146,7 @@ import axios from "axios";
 import React, { useEffect, useState } from "react";
 import { FaClock } from "react-icons/fa";
 import Swal from "sweetalert2";
+import { API_URL } from "../../config/api";
 
 const UserProjects = () => {
   const [data, setData] = useState([]);
@@ -156,7 +157,7 @@ const UserProjects = () => {
   }, []);
 
   const fetchData = async () => {
-    const res = await axios.get("http://localhost:9000/user-project-list");
+    const res = await axios.get(`${API_URL}/user-project-list`);
     setData(res?.data?.result);
   };
   const handlePostBid = async () => {
@@ -171,7 +172,7 @@ const UserProjects = () => {
       return 0
     }
     const data = { userId, projectId, amount }
-    const res = await axios.post('http://localhost:9000/user-create-bids', data);
+    const res = await axios.post(`${API_URL}/user-create-bids`, data);
     if (res?.data?.success == true) {
       Swal.fire({
         title: "Biding",

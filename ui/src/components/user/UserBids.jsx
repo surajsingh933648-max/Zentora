@@ -1,5 +1,6 @@
 import axios from 'axios'
 import React, { useEffect, useState } from 'react'
+import { API_URL } from '../../config/api'
 
 const UserBids = () => {
   const [data, setData] = useState([]);
@@ -10,7 +11,7 @@ const UserBids = () => {
   const fetchData = async () => {
     const info = JSON.parse(localStorage.getItem('info'));
     const userId = info?._id;
-    const res = await axios.get(`http://localhost:9000/user-get-bids?userId=${userId}`);
+    const res = await axios.get(`${API_URL}/user-get-bids?userId=${userId}`);
     setData(res?.data?.result)
   }
 
@@ -52,7 +53,7 @@ const UserBids = () => {
                           <td>₹{item?.amount}</td>
                           <td><span
                             // className="status-pending"
-                            className={item?.status == 'accepted' ? 'status-ok' : 'status-pending'}
+                            className={item?.status == 'accepted' || item?.status == 'accept' ? 'status-ok' : 'status-pending'}
                           >{item?.status}</span></td>
                         </tr>)
                       })}
